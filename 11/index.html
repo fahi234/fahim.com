@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fahim · frontend developer</title>
+  <!-- Tailwind via CDN + basic inter activity -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* smooth scroll & subtle custom */
+    html { scroll-behavior: smooth; }
+    .project-card-hover:hover { transform: translateY(-6px); box-shadow: 0 25px 35px -12px rgba(0,0,0,0.15); }
+    .skill-bar { transition: width 1s ease-in-out; }
+    /* simple mobile menu backdrop */
+    .mobile-menu { transition: transform 0.3s ease; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+  <!-- ===== 7️⃣ FOOTER (placed last in html but visible at bottom) ===== -->
+  <!-- we’ll keep footer at end, all sections above -->
+
+  <!-- mobile menu hidden by default -->
+  <div id="mobileMenu" class="fixed top-0 right-0 w-64 h-full bg-white shadow-lg z-50 transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden">
+    <div class="flex justify-end p-4">
+      <button id="closeMenu" class="text-2xl">&times;</button>
+    </div>
+    <div class="flex flex-col items-center gap-6 mt-8 text-lg">
+      <a href="#hero" class="mobile-link">Home</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#services" class="mobile-link">Services</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+  </div>
+
+  <!-- simple navbar with hamburger (mobile) -->
+  <nav class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <span class="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">Fahim.</span>
+      
+      <!-- desktop menu -->
+      <div class="hidden lg:flex space-x-8 font-medium">
+        <a href="#hero" class="hover:text-blue-600">Home</a>
+        <a href="#about" class="hover:text-blue-600">About</a>
+        <a href="#skills" class="hover:text-blue-600">Skills</a>
+        <a href="#projects" class="hover:text-blue-600">Projects</a>
+        <a href="#services" class="hover:text-blue-600">Services</a>
+        <a href="#contact" class="hover:text-blue-600">Contact</a>
+      </div>
+
+      <!-- mobile hamburger -->
+      <button id="menuBtn" class="block lg:hidden text-3xl focus:outline-none">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main class="overflow-hidden">
+
+    <!-- 1️⃣ HERO / INTRODUCTION -->
+    <section id="hero" class="pt-20 pb-28 md:py-32 bg-gradient-to-br from-blue-50 via-white to-gray-100">
+      <div class="container mx-auto px-6 flex flex-col-reverse md:flex-row items-center gap-12">
+        <div class="flex-1 text-center md:text-left">
+          <p class="text-blue-600 font-semibold text-lg">👋 আসসালামু আলাইকুম, I'm</p>
+          <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mt-2">Fahim</h1>
+          <h2 class="text-3xl md:text-4xl font-medium text-gray-700 mt-1">Frontend Developer</h2>
+          <p class="text-lg text-gray-600 mt-6 max-w-xl mx-auto md:mx-0">
+            “Hi, I’m Fahim — a Frontend Developer who builds modern and responsive web applications.”
+          </p>
+          <div class="flex flex-wrap gap-4 justify-center md:justify-start mt-8">
+            <a href="#contact" class="bg-gray-900 text-white px-8 py-3 rounded-full font-medium hover:bg-blue-700 transition shadow-md"><i class="fas fa-paper-plane mr-2"></i>Hire Me</a>
+            <a href="#contact" class="border-2 border-gray-900 text-gray-900 px-8 py-3 rounded-full font-medium hover:bg-gray-900 hover:text-white transition"><i class="fas fa-envelope mr-2"></i>Contact Me</a>
+          </div>
+          <div class="flex gap-5 justify-center md:justify-start mt-8 text-3xl text-gray-700">
+            <a href="#" class="hover:text-black"><i class="fab fa-github"></i></a>
+            <a href="#" class="hover:text-blue-700"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="flex-1 flex justify-center">
+         <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden shadow-2xl border-4 border-white">
+  <img 
+    src="IMG_20260130_111311633_HDR_PORTRAIT.jpg.jpeg" 
+    alt="Fahim"
+    class="w-full h-full object-cover rounded-full"
+  >
+</div>
+      </div>
+    </section>
+
+    <!-- 2️⃣ ABOUT ME -->
+    <section id="about" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-16">🧑‍💻 About Me</h2>
+        <div class="max-w-3xl mx-auto bg-gray-50 p-8 md:p-12 rounded-3xl shadow-md border border-gray-200">
+          <p class="text-lg leading-relaxed">
+            <span class="font-bold text-gray-900">আমি Fahim</span>, frontend developer with 
+            <strong>1.5+ years</strong> of learning and building web stuff. I love turning ideas into clean, responsive interfaces.
+          </p>
+          <p class="mt-5 text-gray-700">
+            <i class="fas fa-code text-blue-600 mr-2"></i>Technologies I know: 
+            <span class="font-medium">HTML, CSS, Tailwind CSS, JavaScript, React</span> (and still expanding 🚀).
+          </p>
+          <p class="mt-4 text-gray-600">Passionate about user experience and performant design. Always curious.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3️⃣ SKILLS (with progress bars) -->
+    <section id="skills" class="py-20 bg-gray-100">
+      <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-16">⚡ Skills</h2>
+        <div class="max-w-2xl mx-auto space-y-6">
+          <!-- HTML -->
+          <div>
+            <div class="flex justify-between mb-2"><span class="font-semibold">HTML</span><span>92%</span></div>
+            <div class="w-full bg-gray-300 rounded-full h-3"><div class="bg-gray-800 h-3 rounded-full skill-bar" style="width:92%"></div></div>
+          </div>
+          <!-- CSS -->
+          <div><div class="flex justify-between mb-2"><span class="font-semibold">CSS</span><span>88%</span></div><div class="w-full bg-gray-300 rounded-full h-3"><div class="bg-gray-800 h-3 rounded-full" style="width:88%"></div></div></div>
+          <!-- Tailwind -->
+          <div><div class="flex justify-between mb-2"><span class="font-semibold">Tailwind CSS</span><span>85%</span></div><div class="w-full bg-gray-300 rounded-full h-3"><div class="bg-gray-800 h-3 rounded-full" style="width:85%"></div></div></div>
+          <!-- JavaScript -->
+          <div><div class="flex justify-between mb-2"><span class="font-semibold">JavaScript</span><span>80%</span></div><div class="w-full bg-gray-300 rounded-full h-3"><div class="bg-gray-800 h-3 rounded-full" style="width:80%"></div></div></div>
+          <!-- React -->
+          <div><div class="flex justify-between mb-2"><span class="font-semibold">React</span><span>75%</span></div><div class="w-full bg-gray-300 rounded-full h-3"><div class="bg-gray-800 h-3 rounded-full" style="width:75%"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4️⃣ PROJECTS (most important) -->
+    <section id="projects" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-4">🚀 My Projects</h2>
+        <p class="text-center text-gray-600 mb-16">click live / github to explore</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          
+          <!-- project 1 -->
+          <div class="bg-gray-50 rounded-3xl overflow-hidden shadow-md project-card-hover transition duration-300 border">
+            <div class="h-44 bg-gradient-to-r from-indigo-200 to-purple-200 flex items-center justify-center text-4xl text-indigo-800">🖼️</div>
+            <div class="p-6">
+              <h3 class="text-2xl font-bold">Portfolio 2026</h3>
+              <p class="text-gray-600 mt-2">Minimal & responsive personal portfolio with dark mode.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="bg-gray-200 px-3 py-1 text-sm rounded-full">HTML</span>
+                <span class="bg-gray-200 px-3 py-1 text-sm rounded-full">Tailwind</span>
+                <span class="bg-gray-200 px-3 py-1 text-sm rounded-full">JS</span>
+              </div>
+              <div class="flex justify-between mt-6">
+                <a href="#" class="text-blue-700 font-medium"><i class="fas fa-external-link-alt mr-1"></i> Live</a>
+                <a href="#" class="text-gray-800 font-medium"><i class="fab fa-github mr-1"></i> GitHub</a>
+              </div>
+            </div>
+          </div>
+          <!-- project 2 -->
+          <div class="bg-gray-50 rounded-3xl overflow-hidden shadow-md project-card-hover transition">
+            <div class="h-44 bg-gradient-to-r from-emerald-100 to-teal-200 flex items-center justify-center text-4xl">🍔</div>
+            <div class="p-6">
+              <h3 class="text-2xl font-bold">Food ordering UI</h3>
+              <p class="text-gray-600 mt-2">Interactive restaurant menu & cart (React练习).</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="bg-gray-200 px-3 py-1 text-sm rounded-full">React</span>
+                <span class="bg-gray-200 px-3 py-1 text-sm rounded-full">Tailwind</span>
+              </div>
+              <div class="flex justify-between mt-6">
+                <a href="#" class="text-blue-700 font-medium"><i class="fas fa-external-link-alt mr-1"></i> Live</a>
+                <a href="#" class="text-gray-800 font-medium"><i class="fab fa-github mr-1"></i> GitHub</a>
+              </div>
+            </div>
+          </div>
+          <!-- project 3 -->
+          <div class="bg-gray-50 rounded-3xl overflow-hidden shadow-md project-card-hover transition">
+            <div class="h-44 bg-gradient-to-r from-amber-100 to-orange-200 flex items-center justify-center text-4xl">☁️</div>
+            <div class="p-6">
+              <h3 class="text-2xl font-bold">Weather widget</h3>
+              <p class="text-gray-600 mt-2">Real-time weather using API, clean design.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="bg-gray-200 px-3 py-1 text-sm rounded-full">JavaScript</span>
+                <span class="bg-gray-200 px-3 py-1 text-sm rounded-full">API</span>
+              </div>
+              <div class="flex justify-between mt-6">
+                <a href="#" class="text-blue-700 font-medium"><i class="fas fa-external-link-alt mr-1"></i> Live</a>
+                <a href="#" class="text-gray-800 font-medium"><i class="fab fa-github mr-1"></i> GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5️⃣ SERVICES (optional) -->
+    <section id="services" class="py-20 bg-gray-100">
+      <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-16">🛠️ Services I offer</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-8 rounded-3xl text-center shadow-sm border hover:shadow-md"><i class="fas fa-laptop-code text-4xl text-gray-800 mb-4"></i><h3 class="font-bold text-xl">Frontend Dev</h3><p class="text-gray-500 mt-2">Pixel perfect, responsive</p></div>
+          <div class="bg-white p-8 rounded-3xl text-center shadow-sm border hover:shadow-md"><i class="fas fa-mobile-alt text-4xl text-gray-800 mb-4"></i><h3 class="font-bold text-xl">Responsive Design</h3><p class="text-gray-500 mt-2">mobile-first approach</p></div>
+          <div class="bg-white p-8 rounded-3xl text-center shadow-sm border hover:shadow-md"><i class="fab fa-react text-4xl text-gray-800 mb-4"></i><h3 class="font-bold text-xl">React Web Apps</h3><p class="text-gray-500 mt-2">components & hooks</p></div>
+          <div class="bg-white p-8 rounded-3xl text-center shadow-sm border hover:shadow-md"><i class="fas fa-paint-brush text-4xl text-gray-800 mb-4"></i><h3 class="font-bold text-xl">Landing Pages</h3><p class="text-gray-500 mt-2">high-converting UI</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6️⃣ CONTACT SECTION (with form + social) -->
+    <section id="contact" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-16">📬 Get in touch</h2>
+        <div class="flex flex-col lg:flex-row gap-12 max-w-5xl mx-auto">
+          <!-- left: email & social -->
+          <div class="lg:w-1/3 bg-gray-50 p-8 rounded-3xl border">
+            <div class="bg-white p-4 rounded-full inline-block mb-4"><i class="fas fa-envelope text-3xl text-blue-600"></i></div>
+            <p class="text-xl font-medium break-words">fahimjr447@gmail.com</p>
+            <div class="flex gap-5 mt-8 text-3xl">
+              <a href="#" class="text-gray-700 hover:text-black"><i class="fab fa-github"></i></a>
+              <a href="#" class="text-gray-700 hover:text-blue-700"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p class="mt-8 text-gray-500">or use the form →</p>
+          </div>
+          <!-- right: contact form (with JS alert) -->
+          <div class="lg:w-2/3">
+            <form id="contactForm" class="space-y-6">
+              <div><input type="text" id="name" placeholder="Your name" class="w-full p-4 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-400 outline-none" required></div>
+              <div><input type="email" id="email" placeholder="Email address" class="w-full p-4 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-400 outline-none" required></div>
+              <div><textarea id="message" rows="4" placeholder="Your message" class="w-full p-4 border border-gray-300 rounded-3xl focus:ring-2 focus:ring-blue-400 outline-none" required></textarea></div>
+              <button type="submit" class="bg-gray-900 text-white px-10 py-4 rounded-full font-medium hover:bg-blue-700 transition shadow-md"><i class="fas fa-paper-plane mr-2"></i>Send message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7️⃣ FOOTER (Copyright, social, nav) -->
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-5">
+        <div class="text-center md:text-left">
+          <p class="text-lg">© 2026 Fahim — Frontend Developer</p>
+        </div>
+        <div class="flex gap-8 text-sm font-medium">
+          <a href="#hero" class="hover:text-white">Home</a>
+          <a href="#about" class="hover:text-white">About</a>
+          <a href="#skills" class="hover:text-white">Skills</a>
+          <a href="#projects" class="hover:text-white">Projects</a>
+          <a href="#contact" class="hover:text-white">Contact</a>
+        </div>
+        <div class="flex gap-6 text-2xl">
+          <a href="#" class="hover:text-white"><i class="fab fa-github"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT (mobile menu + form alert + bakhen oo js) ===== -->
+  <script>
+    (function() {
+      // mobile menu toggle
+      const menuBtn = document.getElementById('menuBtn');
+      const closeBtn = document.getElementById('closeMenu');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      if (menuBtn && closeBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.remove('translate-x-full');
+        });
+        closeBtn.addEventListener('click', () => {
+          mobileMenu.classList.add('translate-x-full');
+        });
+        // close on clicking any mobile link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+          });
+        });
+      }
+
+      // contact form alert (JavaScript interactive)
+      const form = document.getElementById('contactForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const msg = document.getElementById('message').value.trim();
+          if (name && email && msg) {
+            alert(`📨 Thanks ${name}! (demo) your message was sent. I'll get back soon.`);
+            form.reset();  // optional clear
+          } else {
+            alert('Please fill all fields.');
+          }
+        });
+      }
+
+      // extra: smooth skill bar animation on scroll? not needed — but present.
+      // "bakhen oo js" — we also include a small easter egg: console log
+      console.log('Portfolio of Fahim — frontend developer ✨');
+    })();
+  </script>
+
+  <!-- optional small style for mobile menu backdrop (just a quick click-outside? we skip for brevity) -->
+  <style>
+    /* ensures mobile menu is hidden by default */
+    #mobileMenu { display: block; } /* but transform keeps it off */
+    @media (min-width: 1024px) { #mobileMenu { display: none; } } /* hide on desktop */
+  </style>
+</body>
+</html>
